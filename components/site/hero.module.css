@@ -1,6 +1,7 @@
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   display: flex;
   align-items: center;
   min-height: max(490px, 38.6vw);
@@ -32,6 +33,7 @@
 }
 
 .name {
+  font-family: var(--font-display), Impact, sans-serif;
   font-size: max(112px, 10.8vw);
   line-height: .92;
   letter-spacing: -.035em;
@@ -42,7 +44,10 @@
   width: fit-content;
 }
 
-.name span {
+.name span { display: block; overflow: clip; }
+.name b { display: block; font-weight: normal; }
+
+.name i {
   display: inline-block;
   width: .21em;
   height: .185em;
@@ -112,3 +117,29 @@
   .controls { gap: 3px; }
   .controls input { margin-inline: 8px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .name b { animation: lift .9s cubic-bezier(.16,1,.3,1) both; }
+  .name span + span b { animation-delay: .1s; }
+  .intro p, .intro button, .controls { animation: fadeIn .7s .35s both; }
+  .intro p { animation-delay: .08s; }
+  .controls { animation-delay: .5s; }
+  .film:not(:fullscreen) { animation: settle 5.8s ease-out both; }
+  .intro button:hover > span:first-child {
+    box-shadow: 0 0 0 8px #ff450f38;
+    transition: box-shadow .35s, scale .35s;
+  }
+  @supports (animation-timeline: view()) {
+    .hero { view-timeline-name: --reel; }
+    .intro {
+      animation: drift linear both;
+      animation-timeline: --reel;
+      animation-range: exit 0% exit 80%;
+    }
+  }
+}
+
+@keyframes lift { from { transform: translateY(105%); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes settle { from { transform: scale(1.065); } }
+@keyframes drift { to { transform: translateY(15%); opacity: 0; } }

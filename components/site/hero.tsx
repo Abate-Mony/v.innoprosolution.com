@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Anton } from "next/font/google";
 import { Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { site } from "@/lib/site";
 import { embedUrl, thumbnail, videos } from "@/lib/videos";
 import { usePlayer, usePlayerActive } from "./player";
 import styles from "./hero.module.css";
 
-const display = Anton({ weight: "400", subsets: ["latin"] });
 const reel = videos.find((video) => video.featured) ?? videos[0];
 const pad = (n: number) => String(Math.floor(n)).padStart(2, "0");
 const clock = (s: number) => `${pad(s / 60)}:${pad(s % 60)}`;
@@ -83,12 +81,13 @@ export function Hero() {
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
         onError={() => setFailed(true)}
       />
-      <div>
+      <div className={styles.intro}>
         <p className="flex items-center gap-4 font-mono text-[clamp(.8rem,1.28vw,1.5rem)] font-medium tracking-wider uppercase">
           <span className="h-1 w-[max(2rem,3.4vw)] bg-rec" /> Video editor &nbsp;/&nbsp; UK
         </p>
-        <h1 className={`${display.className} ${styles.name}`}>
-          {first}<br />{last.join(" ")}<span aria-hidden="true" />
+        <h1 className={styles.name} aria-label={site.name}>
+          <span><b>{first}</b></span>
+          <span><b>{last.join(" ")}<i /></b></span>
         </h1>
         <button type="button" onClick={watch} className="group flex items-center gap-[max(12px,1vw)] text-[clamp(1rem,1.58vw,2rem)] font-semibold tracking-tight">
           <span className="grid size-[clamp(48px,4.2vw,90px)] place-items-center rounded-full bg-rec motion-safe:transition-transform group-hover:scale-110">

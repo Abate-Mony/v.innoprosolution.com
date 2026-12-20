@@ -3,13 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMotionValueEvent, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
@@ -33,19 +33,20 @@ export function Navbar() {
           {nav.map(({ href, label }) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}
               aria-current={pathname === href ? "page" : undefined}
-              className="py-3 text-[clamp(1rem,1.32vw,1.4rem)] font-semibold tracking-tight transition-colors hover:text-rec aria-[current]:text-rec">
+              className="relative py-3 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-rec after:transition-transform hover:after:scale-x-100 text-[clamp(1rem,1.32vw,1.4rem)] font-semibold tracking-tight transition-colors hover:text-rec aria-[current]:text-rec">
               {label}
             </Link>
           ))}
         </div>
         <a href={site.bookingUrl} onClick={() => setOpen(false)}
-          className="ml-auto inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-semibold tracking-tight text-black transition hover:bg-neutral-200 md:text-[clamp(.9rem,1.22vw,1.25rem)]">
+          className="ml-auto inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-semibold tracking-tight text-black transition hover:bg-rec motion-safe:hover:-translate-y-0.5 md:text-[clamp(.9rem,1.22vw,1.25rem)]">
           Book a call <ArrowUpRight size="1em" strokeWidth={2.5} />
         </a>
         <button type="button" onClick={() => setOpen(!open)} className="p-2 md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu">
           {open ? <X /> : <Menu />}
         </button>
       </nav>
+      <motion.div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-rec motion-reduce:hidden" style={{ scaleX: scrollYProgress }} />
     </header>
   );
 }

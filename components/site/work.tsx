@@ -1,44 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { categories, videos } from "@/lib/videos";
-import { usePlayer } from "./player";
-import { Poster, VideoCard } from "./video-card";
+import { VideoCard } from "./video-card";
 import { Reveal, SectionHeading } from "./reveal";
 
-export function SelectedWork() {
-  const open = usePlayer();
-  const selected = videos.filter((v) => !v.vertical && !v.featured).slice(0, 3);
-  return (
-    <section id="work" className="scroll-mt-16 px-[4%] pt-[max(20px,1.5vw)] pb-[max(40px,4vw)]">
-      <div className="mb-[max(12px,.85vw)] flex items-center justify-between">
-        <h2 className="text-[clamp(1.375rem,2.5vw,4rem)] font-semibold tracking-tight">Selected work</h2>
-        <Link href="/work" className="flex items-center gap-1 text-[clamp(.825rem,1.2vw,1.5rem)] font-medium hover:text-rec">
-          View all work <ArrowUpRight size="1em" />
-        </Link>
-      </div>
-      <div className="grid gap-x-[1vw] gap-y-7 md:grid-cols-3">
-        {selected.map((video) => (
-          <button key={video.title} type="button" onClick={() => open(video)} className="group min-w-0 cursor-pointer text-left">
-            <span className="relative block aspect-video overflow-hidden rounded-md bg-neutral-900">
-              <Poster video={video} className="motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105" />
-              {video.duration && (
-                <span className="absolute right-2 bottom-2 rounded bg-black/75 px-2 py-1 font-mono text-[clamp(.75rem,.95vw,1.25rem)]">
-                  {video.duration}
-                </span>
-              )}
-            </span>
-            <span className="mt-2 block text-[clamp(1rem,1.42vw,2rem)] font-semibold tracking-tight group-hover:text-rec">{video.title}</span>
-            <span className="block text-[clamp(.875rem,1.17vw,1.5rem)] text-white/65">{video.category}</span>
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 export function Work() {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
