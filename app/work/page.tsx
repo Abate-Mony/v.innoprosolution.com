@@ -16,7 +16,7 @@ export default function WorkPage() {
         title="Every cut, in one place."
         intro="Filter by type, hit play, or open a project to see what went into it."
       />
-      <Work showHeading={false} />
+      <Work />
       <CallToAction />
     </>
   );

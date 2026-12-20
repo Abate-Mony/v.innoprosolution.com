@@ -122,16 +122,20 @@ export function ScrubSection() {
     return () => cancelAnimationFrame(raf);
   }, [ready, inView, reduce, scrollYProgress]);
 
-  // Reduced motion: no scrubbing, just a gentle loop.
-  if (reduce)
-    return (
-      <section className="relative aspect-video max-h-screen w-full overflow-hidden">
-        <video src={SRC} poster={POSTER} autoPlay muted loop playsInline className="absolute inset-0 size-full object-cover" />
-      </section>
-    );
-
   return (
-    <section ref={wrap} className="relative h-[400vh]" aria-label="From raw footage to final cut">
+    <>
+    <section className="mx-auto max-w-6xl px-6 py-16 motion-safe:hidden">
+      <h2 className="text-3xl font-semibold">From raw footage to final cut.</h2>
+      <ol className="mt-8 grid gap-6 sm:grid-cols-2">
+        {steps.map(({ t, d }, i) => (
+          <li key={t}>
+            <h3 className="font-semibold"><span className="mr-3 font-mono text-rec">0{i + 1}</span>{t}</h3>
+            <p className="mt-2 text-white/70">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section ref={wrap} className="relative h-[400vh] motion-reduce:hidden" aria-label="From raw footage to final cut">
       <div className="sticky top-0 h-screen overflow-hidden">
         <motion.div style={{ scale, borderRadius: radius }} className="absolute inset-0 overflow-hidden bg-neutral-900">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -175,5 +179,6 @@ export function ScrubSection() {
         )}
       </div>
     </section>
+    </>
   );
 }

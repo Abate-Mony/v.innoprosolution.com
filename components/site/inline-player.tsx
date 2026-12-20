@@ -25,6 +25,10 @@ export function InlinePlayer({ video }: { video: Video }) {
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
         />
+      ) : !src && video.preview ? (
+        <video src={video.preview} poster={video.poster} controls playsInline preload="none" className="size-full" aria-label={video.title} />
+      ) : !src && video.poster ? (
+        <Poster video={video} />
       ) : (
         <button onClick={() => setPlaying(true)} className="group absolute inset-0" aria-label={`Play ${video.title}`}>
           <Poster video={video} className="transition-transform duration-1000 group-hover:scale-105" />

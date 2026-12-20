@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { useMotionValueEvent, useScroll } from "motion/react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
 
 export function Navbar() {
@@ -12,80 +12,40 @@ export function Navbar() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 40));
-
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-4 z-50 flex flex-col items-center px-4"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors ${scrolled || open ? "bg-black/85 backdrop-blur-lg" : ""}`}
+      onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
     >
-      <nav
-        className={`flex w-full items-center justify-between gap-6 rounded-full border px-3 py-2 transition-all duration-500 ${
-          scrolled || open ? "max-w-3xl border-white/10 bg-black/60 backdrop-blur-xl" : "max-w-6xl border-transparent bg-transparent"
-        }`}
-      >
-        <Link href="/" className="flex items-center gap-2 pl-2 font-semibold text-white" onClick={() => setOpen(false)}>
-          <span className="grid size-7 place-items-center rounded-full bg-rec text-xs font-bold text-black">▶</span>
-          <span className="hidden sm:inline">{site.name}</span>
+      <nav aria-label="Main" className="flex h-16 items-center justify-between gap-3 px-[4%] md:grid md:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" aria-label={`${site.name} home`} onClick={() => setOpen(false)} className="w-14 md:w-[clamp(56px,4.7vw,84px)]">
+          <svg viewBox="0 0 76 32" fill="currentColor" aria-hidden="true">
+            <g transform="translate(11 2) skewX(-21)">
+              <path d="M0 0H28V7H10V11H25V17H10V21H28V28H0Z" />
+              <path fillRule="evenodd" d="M29 0H48Q58 0 58 7Q58 12 53 14Q59 15 59 20Q59 28 49 28H29ZM39 6V11H45Q48 11 48 8.5Q48 6 45 6ZM39 17V22H46Q49 22 49 19.5Q49 17 46 17Z"/>
+            </g>
+            <path fill="#ff450f" d="M65 21h9v9h-9z"/>
+          </svg>
         </Link>
-        <div className="flex items-center gap-1 text-sm text-white/70">
-          {nav.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`relative hidden rounded-full px-3 py-1.5 transition hover:text-white md:block ${isActive(l.href) ? "text-white" : ""}`}
-            >
-              {isActive(l.href) && (
-                <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-white/10" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
-              )}
-              <span className="relative">{l.label}</span>
+        <div id="site-menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-black/95 px-[4%] pb-4 md:static md:flex md:flex-row md:gap-[3vw] md:bg-transparent md:p-0`}>
+          {nav.map(({ href, label }) => (
+            <Link key={href} href={href} onClick={() => setOpen(false)}
+              aria-current={pathname === href ? "page" : undefined}
+              className="py-3 text-[clamp(1rem,1.32vw,1.4rem)] font-semibold tracking-tight transition-colors hover:text-rec aria-[current]:text-rec">
+              {label}
             </Link>
           ))}
-          <a
-            href={site.bookingUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="ml-2 rounded-full bg-white px-4 py-1.5 font-medium text-black transition hover:bg-white/90"
-          >
-            Book a call
-          </a>
-          <button
-            onClick={() => setOpen((o) => !o)}
-            className="ml-1 rounded-full p-2 text-white hover:bg-white/10 md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
         </div>
+        <a href={site.bookingUrl} onClick={() => setOpen(false)}
+          className="ml-auto inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-semibold tracking-tight text-black transition hover:bg-neutral-200 md:text-[clamp(.9rem,1.22vw,1.25rem)]">
+          Book a call <ArrowUpRight size="1em" strokeWidth={2.5} />
+        </a>
+        <button type="button" onClick={() => setOpen(!open)} className="p-2 md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu">
+          {open ? <X /> : <Menu />}
+        </button>
       </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.97 }}
-            className="mt-2 w-full max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-black/80 p-2 backdrop-blur-xl md:hidden"
-          >
-            {nav.map((l, i) => (
-              <motion.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
-                <Link
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className={`block rounded-2xl px-4 py-3 text-lg hover:bg-white/5 ${isActive(l.href) ? "text-rec" : "text-white"}`}
-                >
-                  {l.label}
-                </Link>
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

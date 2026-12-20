@@ -16,7 +16,15 @@ Next.js 16 · Tailwind v4 · shadcn/ui · Motion (Framer Motion)
 
 - `vertical: true` for Shorts/Reels; these go in the vertical strip.
 - `featured: true` on one video makes it the big showreel at the top.
-- Thumbnails are pulled from YouTube automatically.
+- The first three landscape entries without `featured` appear under Selected work. Reorder the array to curate that row. Project thumbnails come from YouTube when linked, with optional local `poster` artwork for unlinked projects.
+
+## Replacing the concept reel
+
+The supplied 16-second MP4 and four stills in `public/portfolio` are illustrative concept assets. Replace these with your own edits before promoting the site.
+
+- Set the featured video's `youtube` and `duration` for the full showreel. Watch showreel opens YouTube when linked and uses the local MP4 otherwise.
+- Set `preview` to a short MP4 for the muted background loop and `poster` to its opening frame. Keep the subject towards the right for the mobile crop. Remove `preview` for a static hero with a linked YouTube reel.
+- Booking buttons use an email request until you set a scheduling URL in `lib/site.ts`.
 
 5. `git push`. Vercel redeploys in about a minute.
 
@@ -27,7 +35,7 @@ Set `url` in `lib/site.ts` to your live domain; it's used for `/sitemap.xml`.
 Name, email, booking link (Calendly / Cal.com) and socials live in `lib/site.ts`.
 
 ## Pages
-- `/`: home (showreel, 6 latest edits, services, process)
+- `/`: home (showreel, three selected edits, tools, process, services)
 - `/work`: every video, filterable, plus the Shorts strip
 - `/work/[slug]`: a page per video, created automatically from `lib/videos.ts` (add a `description` for the project write-up). Share these links with clients.
 - `/services`: packages (edit `packages` in `lib/site.ts`), services, process, FAQ
@@ -50,8 +58,8 @@ npm run dev
 ```
 
 ## Structure
-- `components/site/hero.tsx`: animated headline, REC timecode, scroll-tilt showreel
-- `components/site/work.tsx`: filterable grid + Shorts strip
+- `components/site/hero.tsx`: reel preview, playback controls and full showreel action
+- `components/site/work.tsx`: homepage selection, filterable grid and Shorts strip
 - `components/site/video-card.tsx`: 3D tilt / glow cards
 - `components/site/player.tsx`: YouTube lightbox (privacy-enhanced embed)
 - `components/site/sections.tsx`: tools marquee, services bento, process timeline, CTA, footer

@@ -1,0 +1,114 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: max(490px, 38.6vw);
+  padding: max(72px, 4.7vw) 4%;
+  background: #040c0e;
+}
+
+.film, .hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% center;
+  z-index: -2;
+}
+
+.film:fullscreen {
+  object-fit: contain;
+  background: black;
+}
+
+.hero::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0008, transparent 63%),
+    linear-gradient(#0008, transparent 21%, transparent 73%, #000b);
+}
+
+.name {
+  font-size: max(112px, 10.8vw);
+  line-height: .92;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  margin: .11em 0 .14em -.018em;
+  transform-origin: left;
+  transform: scaleX(.88);
+  width: fit-content;
+}
+
+.name span {
+  display: inline-block;
+  width: .21em;
+  height: .185em;
+  background: var(--color-rec);
+  margin-left: .055em;
+}
+
+.controls {
+  position: absolute;
+  bottom: max(8px, 1.2vw);
+  inset-inline: 4%;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 24px);
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+}
+
+.controls button:first-child { margin-left: -12px; }
+.controls button:last-child { margin-right: -8px; }
+.controls button:hover { color: var(--color-rec); }
+.hero button { cursor: pointer; }
+
+.controls input {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin-inline: .6vw;
+  background: linear-gradient(var(--color-rec), var(--color-rec)) left center no-repeat,
+              linear-gradient(#ffffff80, #ffffff80) left center no-repeat;
+  cursor: pointer;
+  accent-color: var(--color-rec);
+}
+
+.controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-rec);
+}
+
+.controls input::-moz-range-thumb {
+  border: none;
+  background: var(--color-rec);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: clamp(560px, 78svh, 770px);
+    align-items: flex-end;
+    padding-bottom: 78px;
+  }
+
+  .film { height: 78%; top: 6%; object-position: 86% center; }
+  .hero::before {
+    background: linear-gradient(#040c0e 6%, transparent 25%, #040c0e22 40%, #040c0e 84%);
+  }
+
+  .name { font-size: min(20vw, 116px); margin-block: .2em .24em; }
+  .controls { gap: 3px; }
+  .controls input { margin-inline: 8px; }
+}

@@ -6,7 +6,7 @@ export const site = {
   location: "Chippenham, UK",
   email: "hello@innoprosolution.com",
   // Swap for your Calendly / Cal.com link
-  bookingUrl: "https://cal.com/your-handle/discovery-call",
+  bookingUrl: "mailto:hello@innoprosolution.com?subject=Book%20a%20call",
   socials: {
     youtube: "https://youtube.com/@your-channel",
     instagram: "https://instagram.com/your-handle",

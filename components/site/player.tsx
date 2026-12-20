@@ -6,8 +6,9 @@ import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { embedUrl, slugOf, type Video } from "@/lib/videos";
 
-const PlayerCtx = createContext<(v: Video) => void>(() => {});
-export const usePlayer = () => useContext(PlayerCtx);
+const PlayerCtx = createContext<{ open: (v: Video) => void; active: boolean }>({ open: () => {}, active: false });
+export const usePlayer = () => useContext(PlayerCtx).open;
+export const usePlayerActive = () => useContext(PlayerCtx).active;
 
 export function PlayerProvider({ children }: { children: React.ReactNode }) {
   const [video, setVideo] = useState<Video | null>(null);
@@ -26,8 +27,12 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   const src = video ? embedUrl(video) : null;
 
+  const caption = video && src
+    ? [video.client, video.category, video.year].filter(Boolean).join(" · ")
+    : video?.preview ? "Concept reel" : video?.poster ? "Concept still" : video?.category;
+
   return (
-    <PlayerCtx.Provider value={open}>
+    <PlayerCtx.Provider value={{ open, active: Boolean(video) }}>
       {children}
       <AnimatePresence>
         {video && (
@@ -62,33 +67,30 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                     allowFullScreen
                   />
+                ) : video.preview ? (
+                  <video src={video.preview} poster={video.poster} controls autoPlay playsInline className="size-full" aria-label={video.title} />
+                ) : video.poster ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={video.poster} alt={video.title} className="size-full object-contain" />
                 ) : (
-                  <div className="absolute inset-0 grid place-items-center p-8 text-center">
-                    <div>
-                      <p className="text-lg font-medium text-white">No YouTube link yet</p>
-                      <p className="mt-2 text-sm text-white/60">
-                        Paste the link for “{video.title}” into <code className="text-rec">lib/videos.ts</code>.
-                      </p>
-                    </div>
-                  </div>
+                  <p className="absolute inset-0 grid place-items-center text-white/70">Video coming soon</p>
                 )}
               </div>
               <div className="mt-4 flex items-start justify-between gap-4 text-white">
                 <div>
                   <p className="text-lg font-semibold">{video.title}</p>
                   <p className="text-sm text-white/60">
-                    {video.client} · {video.category}
-                    {video.year ? ` · ${video.year}` : ""}
+                    {caption}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <Link
+                  {src && <Link
                     href={`/work/${slugOf(video)}`}
                     onClick={() => setVideo(null)}
                     className="hidden items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-sm transition hover:bg-white/10 sm:inline-flex"
                   >
                     Project page <ArrowUpRight className="size-4" />
-                  </Link>
+                  </Link>}
                   <button
                     onClick={() => setVideo(null)}
                     className="rounded-full border border-white/15 p-2 transition hover:bg-white/10"

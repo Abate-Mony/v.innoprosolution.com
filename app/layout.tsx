@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site";
 import { Navbar } from "@/components/site/navbar";
 import { PlayerProvider } from "@/components/site/player";
 import { Footer } from "@/components/site/sections";
@@ -19,6 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: "Emmanuel Bate | Video Editor",
   description: "Commercials, music videos, YouTube and short-form edits. Watch the work and book a call.",
 };

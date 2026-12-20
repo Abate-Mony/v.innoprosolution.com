@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const cards = [
-    { icon: CalendarDays, title: "Book a free call", body: "15–30 min to talk through your project.", href: site.bookingUrl, cta: "Pick a time", external: true },
+    { icon: CalendarDays, title: "Book a free call", body: "15–30 min to talk through your project.", href: site.bookingUrl, cta: "Request a call", external: true },
     { icon: Mail, title: "Email", body: site.email, href: `mailto:${site.email}`, cta: "Send an email" },
     { icon: MapPin, title: "Based in", body: `${site.location}. Working remotely worldwide.` },
   ];

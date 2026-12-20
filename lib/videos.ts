@@ -19,6 +19,8 @@ export type Video = {
   client: string;
   category: Category;
   youtube: string; // paste the full YouTube link here
+  poster?: string; // fallback artwork until a YouTube link is set
+  preview?: string; // direct MP4 for the muted homepage loop
   vertical?: boolean; // true for Shorts / Reels / TikTok-style edits
   featured?: boolean; // the one shown as the big showreel in the hero
   duration?: string; // e.g. "1:32"
@@ -33,16 +35,18 @@ export const videos: Video[] = [
     category: "Commercial",
     youtube: "",
     featured: true,
+    poster: "/portfolio/sprint.webp",
+    preview: "/portfolio/concept.mp4",
     duration: "1:30",
     year: 2026,
     description: "A fast cut of my favourite edits from this year.",
   },
-  { title: "Product Launch Teaser", client: "Client name", category: "Commercial", youtube: "", duration: "0:45", year: 2026 },
-  { title: "Late Night Drive", client: "Artist name", category: "Music Video", youtube: "", duration: "3:12", year: 2026 },
+  { title: "Late Night Drive", client: "Artist name", category: "Music Video", youtube: "", poster: "/portfolio/drive.webp", duration: "3:12", year: 2026 },
+  { title: "Product Launch Teaser", client: "Client name", category: "Commercial", youtube: "", poster: "/portfolio/launch.webp", duration: "0:45", year: 2026 },
+  { title: "Afrobeats Session", client: "Artist name", category: "Music Video", youtube: "", poster: "/portfolio/session.webp", duration: "2:48", year: 2025 },
   { title: "Vlog: A Week in London", client: "Creator name", category: "YouTube", youtube: "", duration: "12:04", year: 2026 },
   { title: "Wedding Highlights", client: "Private client", category: "Event", youtube: "", duration: "4:20", year: 2025 },
   { title: "Gym Brand Promo", client: "Client name", category: "Commercial", youtube: "", duration: "1:05", year: 2025 },
-  { title: "Afrobeats Session", client: "Artist name", category: "Music Video", youtube: "", duration: "2:48", year: 2025 },
   { title: "Podcast Clip #12", client: "Podcast name", category: "Short-form", youtube: "", vertical: true, duration: "0:38" },
   { title: "Recipe in 30s", client: "Creator name", category: "Short-form", youtube: "", vertical: true, duration: "0:30" },
   { title: "Before / After Grade", client: "Personal", category: "Short-form", youtube: "", vertical: true, duration: "0:22" },
@@ -63,7 +67,7 @@ export function youtubeId(url: string): string | null {
 
 export function thumbnail(v: Video): string | null {
   const id = youtubeId(v.youtube);
-  return id ? `https://i.ytimg.com/vi/${id}/${v.vertical ? "oar2" : "maxresdefault"}.jpg` : null;
+  return id ? `https://i.ytimg.com/vi/${id}/${v.vertical ? "oar2" : "maxresdefault"}.jpg` : v.poster ?? null;
 }
 
 export function embedUrl(v: Video): string | null {
