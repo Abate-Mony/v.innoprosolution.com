@@ -12,7 +12,7 @@ const tools = ["Premiere Pro", "After Effects", "DaVinci Resolve", "CapCut", "Fi
 
 export function ToolsMarquee() {
   return (
-    <div className="relative border-y border-white/5 py-6 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+    <div className="relative overflow-hidden border-y border-white/5 py-6 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
       <div className="flex w-max animate-[marquee_30s_linear_infinite] gap-12 pr-12">
         {[...tools, ...tools].map((t, i) => (
           <span key={i} className="flex items-center gap-12 text-lg font-medium whitespace-nowrap text-white/40">
