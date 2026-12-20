@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Clapperboard, Film, Mail, Music2, Palette, Smartphone, Sparkles } from "lucide-react";
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { nav, site } from "@/lib/site";
 import { Reveal, SectionHeading } from "./reveal";
 
 /* ───────── Tools marquee ───────── */
@@ -24,7 +25,7 @@ export function ToolsMarquee() {
 }
 
 /* ───────── Services bento with spotlight ───────── */
-const services = [
+export const services = [
   { icon: Clapperboard, title: "Commercials & brand films", body: "Ads and promos cut to hook in the first 2 seconds and land the message.", span: "md:col-span-2" },
   { icon: Music2, title: "Music videos", body: "Beat-synced cuts, transitions and effects that move with the track." },
   { icon: Smartphone, title: "Short-form", body: "Reels, Shorts and TikToks with captions, punch-ins and retention edits." },
@@ -56,10 +57,19 @@ function SpotlightCard({ children, className }: { children: React.ReactNode; cla
   );
 }
 
-export function Services() {
+export function Services({ link = false }: { link?: boolean }) {
   return (
     <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-      <SectionHeading eyebrow="What I do" title="Services" />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading eyebrow="What I do" title="Services" />
+        {link && (
+          <Reveal>
+            <Link href="/services" className="group inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white">
+              Packages & details <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
+        )}
+      </div>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {services.map((s, i) => (
           <Reveal key={s.title} delay={i * 0.06} className={s.span}>
@@ -137,12 +147,12 @@ export function CallToAction() {
               >
                 Book a free call <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </a>
-              <a
-                href={`mailto:${site.email}`}
+              <Link
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-3.5 font-medium text-white transition hover:bg-white/10"
               >
-                <Mail className="size-4" /> {site.email}
-              </a>
+                <Mail className="size-4" /> Send a message
+              </Link>
             </div>
           </div>
         </div>
@@ -157,10 +167,12 @@ export function Footer() {
       <p>
         © {new Date().getFullYear()} {site.name} · {site.location}
       </p>
-      <div className="flex gap-5">
+      <div className="flex flex-wrap justify-center gap-5">
+        {nav.map((l) => (
+          <Link key={l.href} href={l.href} className="hover:text-white">{l.label}</Link>
+        ))}
         <a href={site.socials.youtube} className="hover:text-white">YouTube</a>
         <a href={site.socials.instagram} className="hover:text-white">Instagram</a>
-        <a href="https://www.innoprosolution.com" className="hover:text-white">InnoProSolution</a>
       </div>
     </footer>
   );

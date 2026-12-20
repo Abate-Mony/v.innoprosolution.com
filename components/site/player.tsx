@@ -2,8 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { X } from "lucide-react";
-import { embedUrl, type Video } from "@/lib/videos";
+import Link from "next/link";
+import { ArrowUpRight, X } from "lucide-react";
+import { embedUrl, slugOf, type Video } from "@/lib/videos";
 
 const PlayerCtx = createContext<(v: Video) => void>(() => {});
 export const usePlayer = () => useContext(PlayerCtx);
@@ -80,13 +81,22 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
                     {video.year ? ` · ${video.year}` : ""}
                   </p>
                 </div>
-                <button
-                  onClick={() => setVideo(null)}
-                  className="rounded-full border border-white/15 p-2 transition hover:bg-white/10"
-                  aria-label="Close video"
-                >
-                  <X className="size-5" />
-                </button>
+                <div className="flex shrink-0 items-center gap-2">
+                  <Link
+                    href={`/work/${slugOf(video)}`}
+                    onClick={() => setVideo(null)}
+                    className="hidden items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-sm transition hover:bg-white/10 sm:inline-flex"
+                  >
+                    Project page <ArrowUpRight className="size-4" />
+                  </Link>
+                  <button
+                    onClick={() => setVideo(null)}
+                    className="rounded-full border border-white/15 p-2 transition hover:bg-white/10"
+                    aria-label="Close video"
+                  >
+                    <X className="size-5" />
+                  </button>
+                </div>
               </div>
             </motion.div>
           </motion.div>
