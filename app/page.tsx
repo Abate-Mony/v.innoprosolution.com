@@ -1,12 +1,22 @@
-import Image from "next/image";
+import { Hero } from "@/components/site/hero";
+import { Navbar } from "@/components/site/navbar";
+import { PlayerProvider } from "@/components/site/player";
+import { CallToAction, Footer, Process, Services, ToolsMarquee } from "@/components/site/sections";
+import { Work } from "@/components/site/work";
 
 export default function Home() {
   return (
-
-<div>
-  video editing website for client me 
-  <a href="/about">about</a>
-</div>
-
+    <PlayerProvider>
+      <Navbar />
+      <main>
+        <Hero />
+        <ToolsMarquee />
+        <Work />
+        <Services />
+        <Process />
+        <CallToAction />
+      </main>
+      <Footer />
+    </PlayerProvider>
   );
 }
