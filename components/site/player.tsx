@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { embedUrl, slugOf, type Video } from "@/lib/videos";
@@ -33,7 +33,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <PlayerCtx.Provider value={{ open, active: Boolean(video) }}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
       <AnimatePresence>
         {video && (
           <motion.div
