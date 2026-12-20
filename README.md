@@ -1,37 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# v.innoprosolution.com: video editing portfolio
 
-## Getting Started
+Next.js 16 · Tailwind v4 · shadcn/ui · Motion (Framer Motion)
 
-First, run the development server:
+## Add a new video (the whole workflow)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. Edit your video.
+2. Upload it to YouTube (Public or Unlisted).
+3. Copy the share link.
+4. Open `lib/videos.ts` and add an entry:
+
+```ts
+{ title: "Gym Brand Promo", client: "FitCo", category: "Commercial",
+  youtube: "https://youtu.be/XXXXXXXXXXX", duration: "1:05", year: 2026 },
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `vertical: true` for Shorts/Reels; these go in the vertical strip.
+- `featured: true` on one video makes it the big showreel at the top.
+- Thumbnails are pulled from YouTube automatically.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+5. `git push`. Vercel redeploys in about a minute.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Your details
+Name, email, booking link (Calendly / Cal.com) and socials live in `lib/site.ts`.
 
-## Learn More
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# v.innoprosolution.com
+## Structure
+- `components/site/hero.tsx`: animated headline, REC timecode, scroll-tilt showreel
+- `components/site/work.tsx`: filterable grid + Shorts strip
+- `components/site/video-card.tsx`: 3D tilt / glow cards
+- `components/site/player.tsx`: YouTube lightbox (privacy-enhanced embed)
+- `components/site/sections.tsx`: tools marquee, services bento, process timeline, CTA, footer
