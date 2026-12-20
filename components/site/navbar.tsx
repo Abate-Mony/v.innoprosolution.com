@@ -7,6 +7,8 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
 
+const links = [nav[0], { href: "/#process", label: "Inside the cut" }, ...nav.slice(1)];
+
 export function Navbar() {
   const pathname = usePathname();
   const { scrollY, scrollYProgress } = useScroll();
@@ -30,7 +32,7 @@ export function Navbar() {
           </svg>
         </Link>
         <div id="site-menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-black/95 px-[4%] pb-4 md:static md:flex md:flex-row md:gap-[3vw] md:bg-transparent md:p-0`}>
-          {nav.map(({ href, label }) => (
+          {links.map(({ href, label }) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}
               aria-current={pathname === href ? "page" : undefined}
               className="relative py-3 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-rec after:transition-transform hover:after:scale-x-100 text-[clamp(1rem,1.32vw,1.4rem)] font-semibold tracking-tight transition-colors hover:text-rec aria-[current]:text-rec">

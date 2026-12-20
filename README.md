@@ -35,7 +35,7 @@ Set `url` in `lib/site.ts` to your live domain; it's used for `/sitemap.xml`.
 Name, email, booking link (Calendly / Cal.com) and socials live in `lib/site.ts`.
 
 ## Pages
-- `/`: home (showreel, selected edits, grading demo, services, tools, process, contact)
+- `/`: home (showreel, selected edits, grading demo, services, tools, interactive process, contact)
 - `/work`: every video, filterable, plus the Shorts strip
 - `/work/[slug]`: a page per video, created automatically from `lib/videos.ts` (add a `description` for the project write-up). Share these links with clients.
 - `/services`: packages (edit `packages` in `lib/site.ts`), services, process, FAQ
@@ -61,6 +61,7 @@ npm run dev
 - `components/site/hero.tsx`: reel preview, playback controls and full showreel action
 - `components/site/selection.tsx`: homepage grid and list views
 - `components/site/scrub-section.tsx`: draggable colour comparison
+- `components/site/edit-preview.tsx`: interactive concept timeline, example feedback and format previews. The shot list and `public/portfolio/concept-wave.svg` correspond to the 16-second concept MP4 and are independent of the featured YouTube video.
 - `components/site/work.tsx`: archive filters and Shorts strip
 - `components/site/video-card.tsx`: 3D tilt / glow cards
 - `components/site/player.tsx`: YouTube lightbox (privacy-enhanced embed)

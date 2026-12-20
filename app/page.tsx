@@ -1,5 +1,6 @@
 import { Hero } from "@/components/site/hero";
-import { CallToAction, Process, Services, ToolsMarquee } from "@/components/site/sections";
+import { EditPreview } from "@/components/site/edit-preview";
+import { CallToAction, Services, ToolsMarquee } from "@/components/site/sections";
 import { ScrubSection } from "@/components/site/scrub-section";
 import { SelectedWork } from "@/components/site/selection";
 
@@ -11,7 +12,7 @@ export default function Home() {
       <ScrubSection />
       <Services link />
       <ToolsMarquee />
-      <Process />
+      <EditPreview />
       <CallToAction />
     </>
   );
