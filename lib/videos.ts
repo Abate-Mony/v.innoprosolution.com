@@ -71,6 +71,14 @@ export function embedUrl(v: Video): string | null {
   return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1` : null;
 }
 
+export function slugOf(v: Video): string {
+  return v.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function getVideo(slug: string): Video | undefined {
+  return videos.find((v) => slugOf(v) === slug);
+}
+
 /** Deterministic hue per title, used for placeholder art. */
 export function hueFor(title: string): number {
   let h = 0;

@@ -1,6 +1,7 @@
 export const site = {
   name: "Emmanuel Bate",
   brand: "v.innoprosolution",
+  url: "https://v.innoprosolution.com",
   tagline: "Video editor for brands, artists & creators",
   location: "Chippenham, UK",
   email: "hello@innoprosolution.com",
@@ -13,8 +14,8 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/#work", label: "Work" },
-  { href: "/#services", label: "Services" },
+  { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -49,4 +50,24 @@ export const faqs = [
   { q: "How many revisions do I get?", a: "Two rounds of revisions are included. Timestamped notes make them quick." },
   { q: "How much does it cost?", a: "It depends on length, footage and complexity. Book a call or send the form and I’ll give you a clear quote." },
   { q: "Can you do captions and thumbnails?", a: "Yes. Animated captions are available for short-form, and I can export thumbnail-ready frames." },
+];
+
+/* ───────── Services page packages: edit to match what you offer ───────── */
+export const packages = [
+  {
+    name: "Short-form",
+    for: "Reels, Shorts & TikToks",
+    includes: ["Up to 60 seconds", "Hook-first structure", "Animated captions", "Music & sound effects", "9:16 export (plus 1:1 on request)"],
+  },
+  {
+    name: "YouTube",
+    for: "Long-form videos & vlogs",
+    includes: ["Story structure & pacing", "B-roll, zooms & graphics", "Sound design & music", "Colour correction", "Thumbnail-ready frames"],
+    popular: true,
+  },
+  {
+    name: "Commercial",
+    for: "Ads, promos & brand films",
+    includes: ["Concept-led edit", "Motion graphics & titles", "Full colour grade", "Licensed music guidance", "Cutdowns for every platform"],
+  },
 ];

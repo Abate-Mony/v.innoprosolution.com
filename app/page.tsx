@@ -7,8 +7,8 @@ export default function Home() {
     <>
       <Hero />
       <ToolsMarquee />
-      <Work />
-      <Services />
+      <Work limit={6} />
+      <Services link />
       <Process />
       <CallToAction />
     </>

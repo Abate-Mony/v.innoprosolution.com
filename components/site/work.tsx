@@ -1,35 +1,43 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { categories, videos } from "@/lib/videos";
 import { VideoCard } from "./video-card";
 import { Reveal, SectionHeading } from "./reveal";
 
-export function Work() {
+export function Work({ limit, showHeading = true }: { limit?: number; showHeading?: boolean }) {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
-  const list = videos.filter((v) => !v.vertical && !v.featured && (cat === "All" || v.category === cat));
+  const all = videos.filter((v) => !v.vertical && !v.featured && (cat === "All" || v.category === cat));
+  const list = limit ? all.slice(0, limit) : all;
   const shorts = videos.filter((v) => v.vertical);
 
   return (
-    <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-      <SectionHeading eyebrow="Selected work" title="Recent edits" />
+    <section id="work" className={`mx-auto max-w-6xl scroll-mt-24 px-6 ${showHeading ? "py-24" : "pb-24"}`}>
+      {showHeading && (
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading eyebrow="Selected work" title="Recent edits" />
+          {limit && (
+            <Reveal>
+              <Link href="/work" className="group inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white">
+                View all work <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Reveal>
+          )}
+        </div>
+      )}
 
       <Reveal className="mt-8 flex flex-wrap gap-2">
         {categories.map((c) => (
           <button
             key={c}
             onClick={() => setCat(c)}
-            className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-              cat === c ? "text-black" : "text-white/60 hover:text-white"
-            }`}
+            className={`relative rounded-full px-4 py-2 text-sm transition-colors ${cat === c ? "text-black" : "text-white/60 hover:text-white"}`}
           >
             {cat === c && (
-              <motion.span
-                layoutId="pill"
-                className="absolute inset-0 rounded-full bg-white"
-                transition={{ type: "spring", stiffness: 400, damping: 32 }}
-              />
+              <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-white" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
             )}
             <span className="relative">{c}</span>
           </button>

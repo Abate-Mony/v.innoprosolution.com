@@ -14,7 +14,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 40));
 
-  const isActive = (href: string) => !href.includes("#") && pathname === href;
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
     <motion.header

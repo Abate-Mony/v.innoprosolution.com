@@ -25,7 +25,7 @@ export function ToolsMarquee() {
 }
 
 /* ───────── Services bento with spotlight ───────── */
-const services = [
+export const services = [
   { icon: Clapperboard, title: "Commercials & brand films", body: "Ads and promos cut to hook in the first 2 seconds and land the message.", span: "md:col-span-2" },
   { icon: Music2, title: "Music videos", body: "Beat-synced cuts, transitions and effects that move with the track." },
   { icon: Smartphone, title: "Short-form", body: "Reels, Shorts and TikToks with captions, punch-ins and retention edits." },
@@ -57,10 +57,19 @@ function SpotlightCard({ children, className }: { children: React.ReactNode; cla
   );
 }
 
-export function Services() {
+export function Services({ link = false }: { link?: boolean }) {
   return (
     <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
-      <SectionHeading eyebrow="What I do" title="Services" />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading eyebrow="What I do" title="Services" />
+        {link && (
+          <Reveal>
+            <Link href="/services" className="group inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white">
+              Packages & details <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
+        )}
+      </div>
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {services.map((s, i) => (
           <Reveal key={s.title} delay={i * 0.06} className={s.span}>

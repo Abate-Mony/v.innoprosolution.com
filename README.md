@@ -20,11 +20,17 @@ Next.js 16 · Tailwind v4 · shadcn/ui · Motion (Framer Motion)
 
 5. `git push`. Vercel redeploys in about a minute.
 
+## Domain
+Set `url` in `lib/site.ts` to your live domain; it's used for `/sitemap.xml`.
+
 ## Your details
 Name, email, booking link (Calendly / Cal.com) and socials live in `lib/site.ts`.
 
 ## Pages
-- `/`: home (showreel, work, services, process)
+- `/`: home (showreel, 6 latest edits, services, process)
+- `/work`: every video, filterable, plus the Shorts strip
+- `/work/[slug]`: a page per video, created automatically from `lib/videos.ts` (add a `description` for the project write-up). Share these links with clients.
+- `/services`: packages (edit `packages` in `lib/site.ts`), services, process, FAQ
 - `/about`: edit the copy in `about` inside `lib/site.ts`; add your photo at `public/me.jpg` and set `PHOTO` in `components/site/portrait.tsx`
 - `/contact`: enquiry form + FAQ (FAQ text in `faqs` inside `lib/site.ts`)
 
