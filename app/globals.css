@@ -134,6 +134,8 @@
   to { transform: translateX(-50%); }
 }
 html { scroll-behavior: smooth; }
+/* safety net: never allow sideways page scroll (clip keeps sticky sections working) */
+html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
